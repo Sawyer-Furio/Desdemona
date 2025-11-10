@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://dx82v2nj04dq7"]
+
+[ext_resource type="Script" uid="uid://c2rs6b1o2kvq6" path="res://projectile.gd" id="1_jn8kl"]
+[ext_resource type="Texture2D" uid="uid://bj4878dccw4a6" path="res://my_images/weapons_des.png" id="2_jn8kl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yjwpt"]
+radius = 9.475114
+
+[node name="Projectile" type="Area2D"]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("1_jn8kl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(139, 95)
+rotation = 0.08726646
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_jn8kl")
+region_enabled = true
+region_rect = Rect2(1279.7556, 2433.3838, 599.90625, 587.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(127.000015, 94)
+rotation = -0.80808747
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_yjwpt")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

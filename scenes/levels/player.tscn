@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvoltqjvrilvk"]
+
+[ext_resource type="Script" uid="uid://b0dj5wl8twct0" path="res://scripts/player.gd" id="1_fdfyx"]
+[ext_resource type="Texture2D" uid="uid://d1j8bxfkk4sxb" path="res://my_images/des.png" id="2_fdfyx"]
+[ext_resource type="Texture2D" uid="uid://co5y4ut532gpp" path="res://my_images/axe.png" id="3_fdfyx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dd0lh"]
+radius = 2.5000002
+height = 8.600001
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+scale = Vector2(5, 5)
+collision_layer = 2
+collision_mask = 9
+motion_mode = 1
+script = ExtResource("1_fdfyx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2.057228, 1.798486e-07)
+rotation = 3.1415927
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("2_fdfyx")
+region_enabled = true
+region_rect = Rect2(197.75024, 191.01547, 842.9061, 1480.7811)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, -0.8)
+scale = Vector2(1.9999995, 1.9999995)
+shape = SubResource("CapsuleShape2D_dd0lh")
+
+[node name="Weapon" type="Node2D" parent="."]
+position = Vector2(5.6000004, -1.8)
+
+[node name="WeaponSprite" type="Sprite2D" parent="Weapon"]
+rotation = 3.3859386
+scale = Vector2(0.007, 0.007)
+texture = ExtResource("3_fdfyx")
+region_rect = Rect2(20.034937, 91.407104, 9.382715, 9.481476)
+
+[node name="Muzzle" type="Node2D" parent="Weapon"]
+position = Vector2(-23.000002, -16.6)
+rotation = 0.13866708
+scale = Vector2(-125.18541, 9.105172)

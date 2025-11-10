@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bf8q1o1djxhr3"]
+
+[ext_resource type="PackedScene" uid="uid://b3r7p5gqiut31" path="res://scenes/rooms/room_template.tscn" id="1_47mx1"]
+[ext_resource type="PackedScene" uid="uid://c1fc124diq3vp" path="res://scenes/levels/enemy.tscn" id="2_ca5le"]
+
+[node name="room_template" instance=ExtResource("1_47mx1")]
+
+[node name="Enemy" parent="." index="9" instance=ExtResource("2_ca5le")]
+position = Vector2(1058.6667, 56)
+scale = Vector2(4, 4)

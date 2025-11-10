@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmdyt3ew5e1c7"]
+
+[ext_resource type="Script" uid="uid://di120jdta1f55" path="res://scenes/menu.gd" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://bo74nwmg0ehur" path="res://my_images/desdemona_title.png" id="2_vjb58"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_yqeox")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -110.0
+offset_right = 45.0
+offset_bottom = -61.0
+text = "
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Title"]
+layout_mode = 0
+offset_left = 777.0
+offset_top = 266.0
+offset_right = 975.9324
+offset_bottom = 614.0574
+rotation = 1.5707964
+texture = ExtResource("2_vjb58")
+expand_mode = 1
+
+[node name="Play" type="Button" parent="."]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 308.0
+offset_right = 595.0
+offset_bottom = 356.0
+text = "Play
+"
+
+[node name="Quit" type="Button" parent="."]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 391.0
+offset_right = 591.0
+offset_bottom = 468.0
+text = "
+Quit
+
+"
+
+[connection signal="pressed" from="Play" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_button_pressed"]

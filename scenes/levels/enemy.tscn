@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1fc124diq3vp"]
+
+[ext_resource type="Script" uid="uid://btc87dgl2xc17" path="res://scenes/levels/enemy.gd" id="1_y1qmp"]
+[ext_resource type="Texture2D" uid="uid://bj4878dccw4a6" path="res://my_images/weapons_des.png" id="2_y1qmp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_25jtu"]
+radius = 7.28011
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_y1qmp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_y1qmp")
+region_enabled = true
+region_rect = Rect2(1991.3337, 1867.0405, 405, 503.71875)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_25jtu")

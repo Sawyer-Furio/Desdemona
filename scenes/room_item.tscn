@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bfme04o4tgp4u"]
+
+[ext_resource type="PackedScene" uid="uid://b3r7p5gqiut31" path="res://scenes/rooms/room_template.tscn" id="1_v8no4"]
+
+[node name="room_template" instance=ExtResource("1_v8no4")]
+doors_always_open = true

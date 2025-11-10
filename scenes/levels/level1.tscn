@@ -1,0 +1,402 @@
+[gd_scene load_steps=18 format=3 uid="uid://dhm2fd315jws4"]
+
+[ext_resource type="PackedScene" uid="uid://dvoltqjvrilvk" path="res://scenes/levels/player.tscn" id="1_dywbp"]
+[ext_resource type="PackedScene" uid="uid://cmekmjwslouos" path="res://scenes/levels/camera_2d.tscn" id="2_1seuy"]
+[ext_resource type="Script" uid="uid://bu63watvuhccn" path="res://scenes/levels/camera_controller.gd" id="3_1xax6"]
+[ext_resource type="PackedScene" uid="uid://b3r7p5gqiut31" path="res://scenes/rooms/room_template.tscn" id="3_2r1tl"]
+[ext_resource type="PackedScene" uid="uid://bf8q1o1djxhr3" path="res://scenes/rooms/room_enemy_1.tscn" id="5_5ntmo"]
+[ext_resource type="PackedScene" uid="uid://c1fc124diq3vp" path="res://scenes/levels/enemy.tscn" id="5_dywbp"]
+[ext_resource type="PackedScene" uid="uid://dfy0htq4bjbpq" path="res://scenes/levels/room_generation.tscn" id="5_plydf"]
+[ext_resource type="PackedScene" uid="uid://dyfmrcvhunyvo" path="res://scenes/rooms/room_enemy_2.tscn" id="6_nkeig"]
+[ext_resource type="PackedScene" uid="uid://t7u73bphwg6h" path="res://scenes/rooms/room_enemy_3.tscn" id="7_nfihu"]
+[ext_resource type="PackedScene" uid="uid://dke42fsrfcxit" path="res://scenes/rooms/room_enemy_4.tscn" id="8_lgguw"]
+[ext_resource type="PackedScene" uid="uid://dm0pkgore5x1y" path="res://scenes/room_boss.tscn" id="10_sbmf2"]
+[ext_resource type="PackedScene" uid="uid://cebn4n8vf2slf" path="res://scenes/levels/room_item_spawner.tscn" id="11_jprdt"]
+[ext_resource type="Script" uid="uid://dwrpbfywok3op" path="res://scenes/levels/minimap.gd" id="12_ps2vj"]
+[ext_resource type="Script" uid="uid://bgoolockj58gp" path="res://scenes/levels/player_health_ui.gd" id="12_sbmf2"]
+[ext_resource type="Texture2D" uid="uid://cbm17r6wgxe0" path="res://Godot Roguelike - Assets/Sprites/Items/heart_full.tres" id="13_1xax6"]
+[ext_resource type="Texture2D" uid="uid://bu5iiwgowsr50" path="res://Godot Roguelike - Assets/Sprites/Items/minimap_room.tres" id="13_sbmf2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xax6"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_dywbp")]
+position = Vector2(260, 280)
+
+[node name="Camera2D" parent="." instance=ExtResource("2_1seuy")]
+position = Vector2(275, 253)
+zoom = Vector2(1.5, 1.5)
+script = ExtResource("3_1xax6")
+
+[node name="room_template" parent="." instance=ExtResource("3_2r1tl")]
+position = Vector2(125, 75)
+
+[node name="room_generation" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_plydf")]
+first_room_scene = ExtResource("5_5ntmo")
+boss_room = ExtResource("10_sbmf2")
+room_scenes = Array[PackedScene]([ExtResource("5_5ntmo"), ExtResource("6_nkeig"), ExtResource("7_nfihu"), ExtResource("8_lgguw")])
+player = NodePath("../Player")
+
+[node name="Enemy" parent="." instance=ExtResource("5_dywbp")]
+position = Vector2(847, 228)
+scale = Vector2(3, 3)
+
+[node name="RoomItemSpawner" parent="." instance=ExtResource("11_jprdt")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BorderLeft" type="Panel" parent="CanvasLayer"]
+visible = false
+custom_minimum_size = Vector2(220, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 427.0
+offset_top = 26.0
+offset_right = 647.0
+offset_bottom = 26.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xax6")
+
+[node name="PlayerHealth" type="GridContainer" parent="CanvasLayer/BorderLeft"]
+layout_mode = 1
+offset_left = 70.0
+offset_top = -1.0
+offset_right = 267.0
+offset_bottom = 184.0
+columns = 4
+script = ExtResource("12_sbmf2")
+
+[node name="Heart" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart4" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart5" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart6" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart7" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart8" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart9" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart10" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart11" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="Heart12" type="TextureRect" parent="CanvasLayer/BorderLeft/PlayerHealth"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_1xax6")
+
+[node name="BorderRight" type="Panel" parent="CanvasLayer"]
+visible = false
+custom_minimum_size = Vector2(220, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 1420.0
+offset_top = -42.0
+offset_right = 1640.0
+offset_bottom = -42.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xax6")
+
+[node name="MiniMap" type="GridContainer" parent="CanvasLayer/BorderRight"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -168.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 7
+script = ExtResource("12_ps2vj")
+
+[node name="RoomIcon" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon2" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon3" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon4" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon5" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon6" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon7" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon8" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon9" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon10" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon11" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon12" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon13" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon14" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon15" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon16" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon17" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon18" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon19" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon20" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon21" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon22" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon23" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon24" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon25" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon26" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon27" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon28" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon29" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon30" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon31" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon32" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon33" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon34" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon35" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon36" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon37" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon38" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon39" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon40" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon41" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon42" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon43" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon44" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon45" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon46" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon47" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon48" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")
+
+[node name="RoomIcon49" type="TextureRect" parent="CanvasLayer/BorderRight/MiniMap"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_sbmf2")

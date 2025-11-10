@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cq15ieg51ocsw"
+path="res://.godot/imported/RoomEnter.wav-ab3c26d485c3b80ce7c4aa36c0669985.sample"
+
+[deps]
+
+source_file="res://Godot Roguelike - Assets/Audio/RoomEnter.wav"
+dest_files=["res://.godot/imported/RoomEnter.wav-ab3c26d485c3b80ce7c4aa36c0669985.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,10 @@
+[gd_scene load_steps=5 format=3 uid="uid://cebn4n8vf2slf"]
+
+[ext_resource type="Script" uid="uid://cfub31vaftfig" path="res://scenes/levels/room_item_spawner.gd" id="1_732ie"]
+[ext_resource type="PackedScene" uid="uid://c8wd88xxclo8c" path="res://scenes/item_health.tscn" id="2_oaap1"]
+[ext_resource type="PackedScene" uid="uid://3x64lvy8ksrx" path="res://scenes/item_move_speed.tscn" id="3_qliu1"]
+[ext_resource type="PackedScene" uid="uid://c5c5qbh221wu5" path="res://scenes/item_shoot_rate.tscn" id="4_kug5f"]
+
+[node name="RoomItemSpawner" type="Node2D"]
+script = ExtResource("1_732ie")
+item_scenes = Array[PackedScene]([ExtResource("2_oaap1"), ExtResource("3_qliu1"), ExtResource("4_kug5f")])

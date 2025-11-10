@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwexj63q627fv"]
+
+[ext_resource type="PackedScene" uid="uid://c1fc124diq3vp" path="res://scenes/levels/enemy.tscn" id="1_5xr4n"]
+[ext_resource type="Texture2D" uid="uid://cae30wblo57yx" path="res://my_images/caliban.png" id="2_xu5hf"]
+
+[node name="Enemy" instance=ExtResource("1_5xr4n")]
+slide_on_ceiling = false
+cur_hp = 20
+max_hp = 20
+move_speed = 5.0
+attack_damage = 1
+attack_range = 15.0
+attack_rate = 0.3
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_xu5hf")
+region_enabled = false
+region_rect = Rect2(90.22233, 127.44444, 28, 22.666672)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cihymk0555uom"
+path="res://.godot/imported/Music.mp3-b443a7c544396dac50a8b0ef9a8cb63b.mp3str"
+
+[deps]
+
+source_file="res://Godot Roguelike - Assets/Audio/Music.mp3"
+dest_files=["res://.godot/imported/Music.mp3-b443a7c544396dac50a8b0ef9a8cb63b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

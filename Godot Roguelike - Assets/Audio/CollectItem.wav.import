@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bwuejxvrc5pmv"
+path="res://.godot/imported/CollectItem.wav-3238ee563c30624539f0c9bfeeed094c.sample"
+
+[deps]
+
+source_file="res://Godot Roguelike - Assets/Audio/CollectItem.wav"
+dest_files=["res://.godot/imported/CollectItem.wav-3238ee563c30624539f0c9bfeeed094c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

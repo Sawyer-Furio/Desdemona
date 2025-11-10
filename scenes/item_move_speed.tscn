@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://3x64lvy8ksrx"]
+
+[ext_resource type="PackedScene" uid="uid://br7fjt21sr6va" path="res://scenes/item.tscn" id="1_3natf"]
+[ext_resource type="Texture2D" uid="uid://dip6jknodcsh5" path="res://my_images/hearts_des.png" id="2_y0owm"]
+
+[node name="Item" instance=ExtResource("1_3natf")]
+
+[node name="Item" parent="." index="0"]
+type = 2
+value = 10.0
+
+[node name="Sprite2D" parent="Item" index="1"]
+position = Vector2(2.9999998, 9.094947e-13)
+rotation = 4.038692
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_y0owm")
+region_rect = Rect2(2046.5364, 1108.4686, 493.5935, 417.65625)
