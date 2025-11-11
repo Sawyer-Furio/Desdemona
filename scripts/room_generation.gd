@@ -6,7 +6,7 @@ extends Node
 var room_count: int = 0
 var map: Array[bool]
 var rooms: Array[Room] = []
-var room_pos_offset: float = 1000
+var room_pos_offset: float = 900
 var first_room_x: int = 3
 var first_room_y: int = 3
 var first_room: Room

@@ -11,7 +11,6 @@ height = 8.600001
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 scale = Vector2(5, 5)
 collision_layer = 2
-collision_mask = 9
 motion_mode = 1
 script = ExtResource("1_fdfyx")
 

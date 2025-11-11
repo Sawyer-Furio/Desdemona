@@ -5,5 +5,45 @@
 
 [node name="room_template" instance=ExtResource("1_28m36")]
 
+[node name="base" parent="." index="0"]
+position = Vector2(558.6667, 326.66666)
+
+[node name="CollisionPolygon2D" parent="." index="1"]
+position = Vector2(17.333332, -103.54388)
+scale = Vector2(0.96693355, 3)
+
+[node name="CollisionPolygon2D6" parent="." index="2"]
+position = Vector2(17.33205, -106.30465)
+scale = Vector2(0.9987826, 3.0000038)
+
+[node name="CollisionPolygon2D2" parent="." index="3"]
+position = Vector2(1396, 474.4529)
+scale = Vector2(1.2099997, 3.2708292)
+polygon = PackedVector2Array(7.804845, 78.917206, 224.47151, 81.936356, 224.13818, 91.7198, 8.471512, 90.58387)
+
+[node name="CollisionPolygon2D7" parent="." index="4"]
+polygon = PackedVector2Array(1.2515459, 423.7837, 68.51049, 423.94934, 70.18148, 431.69458, 1.9182129, 435.45035)
+
+[node name="CollisionPolygon2D3" parent="." index="5"]
+position = Vector2(664.8088, 724)
+scale = Vector2(1.2131715, 3)
+
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="." index="6"]
+position = Vector2(665.9156, 724)
+scale = Vector2(1.2045062, 3)
+polygon = PackedVector2Array(-564.75323, -0.88889074, -357.13696, 0.011428833, -180.42004, 0.77777624, -180.08673, 11.11111, -564.0866, 10.777777)
+
+[node name="CollisionPolygon2D4" parent="." index="7"]
+position = Vector2(-20.60168, -37.999977)
+scale = Vector2(1.2175044, 3)
+
+[node name="Door" parent="Entrance_North" index="0"]
+visible = false
+
 [node name="Enemy2" parent="." index="10" instance=ExtResource("2_smmib")]
-position = Vector2(64, 574.6667)
+position = Vector2(909.3334, 610.66675)
+scale = Vector2(5, 5)
+
+[node name="Enemy" parent="." index="11"]
+position = Vector2(233.33331, 85.333336)
+scale = Vector2(5, 5)

@@ -6,6 +6,7 @@
 [node name="Menu" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+scale = Vector2(2.65, 2.65)
 script = ExtResource("1_yqeox")
 
 [node name="Title" type="Label" parent="."]

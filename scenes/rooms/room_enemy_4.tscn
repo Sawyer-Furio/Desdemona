@@ -5,5 +5,10 @@
 
 [node name="room_template" instance=ExtResource("1_4xnrk")]
 
+[node name="CollisionPolygon2D2" parent="." index="3"]
+position = Vector2(1396, 459.78757)
+scale = Vector2(1.3324313, 3.270828)
+
 [node name="Enemy4" parent="." index="11" instance=ExtResource("2_pn2fc")]
-position = Vector2(602.6666, 324)
+position = Vector2(90.66666, 650.6667)
+scale = Vector2(5, 5)

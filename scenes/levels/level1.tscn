@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dhm2fd315jws4"]
+[gd_scene load_steps=19 format=3 uid="uid://dhm2fd315jws4"]
 
 [ext_resource type="PackedScene" uid="uid://dvoltqjvrilvk" path="res://scenes/levels/player.tscn" id="1_dywbp"]
 [ext_resource type="PackedScene" uid="uid://cmekmjwslouos" path="res://scenes/levels/camera_2d.tscn" id="2_1seuy"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bgoolockj58gp" path="res://scenes/levels/player_health_ui.gd" id="12_sbmf2"]
 [ext_resource type="Texture2D" uid="uid://cbm17r6wgxe0" path="res://Godot Roguelike - Assets/Sprites/Items/heart_full.tres" id="13_1xax6"]
 [ext_resource type="Texture2D" uid="uid://bu5iiwgowsr50" path="res://Godot Roguelike - Assets/Sprites/Items/minimap_room.tres" id="13_sbmf2"]
+[ext_resource type="AudioStream" uid="uid://t0inaew0sytd" path="res://Godot Roguelike - Assets/Audio/[No Copyright Music]  Broken Piano  Horror Music  Royalty Free Music - VIVEK ABHISHEK.mp3" id="17_1xax6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xax6"]
 bg_color = Color(0, 0, 0, 1)
@@ -24,10 +25,14 @@ bg_color = Color(0, 0, 0, 1)
 
 [node name="Player" parent="." instance=ExtResource("1_dywbp")]
 position = Vector2(260, 280)
+scale = Vector2(6, 6)
+collision_mask = 9
+move_speed = 75.0
 
-[node name="Camera2D" parent="." instance=ExtResource("2_1seuy")]
-position = Vector2(275, 253)
-zoom = Vector2(1.5, 1.5)
+[node name="Camera2D" parent="Player" instance=ExtResource("2_1seuy")]
+position = Vector2(3, -5.3999977)
+scale = Vector2(0.19999999, 0.19999999)
+zoom = Vector2(2, 2)
 script = ExtResource("3_1xax6")
 
 [node name="room_template" parent="." instance=ExtResource("3_2r1tl")]
@@ -36,7 +41,7 @@ position = Vector2(125, 75)
 [node name="room_generation" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_plydf")]
 first_room_scene = ExtResource("5_5ntmo")
 boss_room = ExtResource("10_sbmf2")
-room_scenes = Array[PackedScene]([ExtResource("5_5ntmo"), ExtResource("6_nkeig"), ExtResource("7_nfihu"), ExtResource("8_lgguw")])
+room_scenes = Array[PackedScene]([ExtResource("6_nkeig"), ExtResource("7_nfihu"), ExtResource("8_lgguw")])
 player = NodePath("../Player")
 
 [node name="Enemy" parent="." instance=ExtResource("5_dywbp")]
@@ -400,3 +405,9 @@ texture = ExtResource("13_sbmf2")
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("13_sbmf2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("17_1xax6")
+volume_db = 12.0
+autoplay = true
+area_mask = 9

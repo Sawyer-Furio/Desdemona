@@ -37,10 +37,12 @@ func toggle_barrier(toggle : bool):
 	door.visible = not toggle
 
 func open_door():
+	print("open_door() called, barrier.visible =", barrier.visible)
 	if barrier.visible:
 		return
 	door_shut.visible = false
 	door_shut_collider.disabled = true
+
 
 func close_door():
 	if barrier.visible:
@@ -49,5 +51,50 @@ func close_door():
 	door_shut_collider.disabled = false
 
 func _on_body_entered_exit_trigger(body):
-	if body.is_in_group("player") and neighbor != null:
-		neighbor.player_enter(_get_neighbor_entry_direction(), body)
+	if not body.is_in_group("Player") or neighbor == null:
+		return
+
+	# Only allow player to enter neighbor if doors are open
+	if barrier.visible:
+		print("Door is still closed; cannot move to neighbor yet.")
+		return
+
+	neighbor.player_enter(_get_neighbor_entry_direction(), body)
+
+func force_open_door_for_testing():
+	# Make all colliders non-blocking
+	if barrier_collider:
+		barrier_collider.disabled = true
+	if door_shut_collider:
+		door_shut_collider.disabled = true
+
+	# Make all door visuals open
+	if barrier:
+		barrier.visible = false
+	if door_shut:
+		door_shut.visible = false
+
+	print("FORCE OPEN DOOR: barrier_collider disabled =", barrier_collider.disabled)
+	print("FORCE OPEN DOOR: door_shut_collider disabled =", door_shut_collider.disabled)
+	print("FORCE OPEN DOOR: barrier.visible =", barrier.visible)
+	print("FORCE OPEN DOOR: door_shut.visible =", door_shut.visible)
+
+func make_door_shut_passable():
+	# Disable the Door_Shut collider only
+	if door_shut_collider:
+		door_shut_collider.disabled = true
+
+func make_passable():
+	# Disable only the colliders so player can walk through
+	if door_shut_collider:
+		door_shut_collider.disabled = true
+	if barrier_collider:
+		barrier_collider.disabled = true
+
+	# Keep visuals the same
+	if barrier:
+		barrier.visible = true
+	if door_shut:
+		door_shut.visible = true
+
+	print("Door made passable:", self.name)

@@ -8,7 +8,9 @@ radius = 7.28011
 
 [node name="Enemy" type="CharacterBody2D"]
 collision_layer = 4
+collision_mask = 9
 script = ExtResource("1_y1qmp")
+move_speed = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.03, 0.03)
