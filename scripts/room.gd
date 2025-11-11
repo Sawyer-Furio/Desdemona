@@ -19,6 +19,7 @@ var force_doors_open: bool = false
 var enemies_in_room: int = 0
 
 func _ready():
+	activate_all_enemies_in_scene()
 	add_to_group("Room")
 
 	# Ensure PlayerDetector exists
@@ -27,19 +28,20 @@ func _ready():
 		push_error("❌ PlayerDetector not found in room: " + name)
 		return
 
-	# Ensure signal is connected for this room
+	# Connect this room to handle when player enters
 	if not detector.is_connected("body_entered", Callable(self, "_on_player_detector_body_entered")):
 		detector.body_entered.connect(_on_player_detector_body_entered)
 
-	# Connect global signals
-	if GlobalSignals.has_signal("OnDefeatEnemy"):
-		GlobalSignals.OnDefeatEnemy.connect(_on_defeat_enemy)
-
-	# Initialize enemies
+	# Connect each enemy to the detector
 	for child in get_children():
 		if child is Enemy:
-			enemies_in_room += 1
-			child.initialize(self, detector)  # ✅ Give each enemy the same detector reference
+			child.initialize(self, detector)
+
+	# Optional: connect global defeat signal
+	if GlobalSignals.has_signal("OnDefeatEnemy"):
+		GlobalSignals.OnDefeatEnemy.connect(_on_defeat_enemy)
+	detector.call_deferred("set_monitoring", false)
+	detector.call_deferred("set_monitoring", true)
 
 
 func initialize():
@@ -136,3 +138,8 @@ func _on_player_detector_body_entered(body: Node2D) -> void:
 		close_doors()
 	else:
 		open_doors()
+func activate_all_enemies_in_scene():
+	for room in get_tree().get_nodes_in_group("Room"):
+		for child in room.get_children():
+			if child is Enemy:
+				child._on_player_enter_room(get_tree().get_first_node_in_group("Player"))

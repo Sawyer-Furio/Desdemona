@@ -24,7 +24,7 @@ bg_color = Color(0, 0, 0, 1)
 [node name="Main" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_dywbp")]
-position = Vector2(260, 280)
+position = Vector2(552, 284)
 scale = Vector2(6, 6)
 collision_mask = 9
 move_speed = 75.0

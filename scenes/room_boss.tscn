@@ -13,12 +13,15 @@
 
 [node name="Enemy" parent="." index="9" instance=ExtResource("2_qxqvb")]
 position = Vector2(641.3334, 286.6667)
+scale = Vector2(2, 2)
 
 [node name="Enemy2" parent="." index="10" instance=ExtResource("3_krl05")]
 position = Vector2(1025.3334, 108)
+scale = Vector2(5, 5)
 
 [node name="Enemy3" parent="." index="11" instance=ExtResource("3_krl05")]
 position = Vector2(156, 521.3334)
+scale = Vector2(5, 5)
 
 [node name="NextLevelPortal" type="Area2D" parent="." index="12"]
 position = Vector2(532, 344)

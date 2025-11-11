@@ -107,10 +107,65 @@ rotation = 1.5707964
 scale = Vector2(3.9896579, 3.270831)
 polygon = PackedVector2Array(0.91733295, 81.36307, 68.17628, 81.52872, 69.84727, 89.27396, 1.5839996, 93.02973)
 
+[node name="CollisionPolygon2D14" type="CollisionPolygon2D" parent="."]
+position = Vector2(1401.3336, 498.1762)
+rotation = 1.5707964
+scale = Vector2(3.4747393, 3.2708323)
+polygon = PackedVector2Array(63.74646, 219.96187, 131.0054, 220.12752, 132.67639, 227.87276, 64.41313, 231.62852)
+
+[node name="CollisionPolygon2D15" type="CollisionPolygon2D" parent="."]
+position = Vector2(1401.3336, 498.1762)
+rotation = 1.5707964
+scale = Vector2(3.4747393, 3.2708323)
+polygon = PackedVector2Array(68.351135, 285.59244, 135.61008, 285.7581, 137.28107, 293.50336, 69.01781, 297.2591)
+
+[node name="CollisionPolygon2D16" type="CollisionPolygon2D" parent="."]
+position = Vector2(1401.3339, 452.38092)
+rotation = 1.5707964
+scale = Vector2(3.1609602, 3.2708335)
+polygon = PackedVector2Array(-235.5565, 284.77716, -168.29758, 284.9428, -166.62659, 292.68808, -234.88982, 296.44382)
+
+[node name="CollisionPolygon2D17" type="CollisionPolygon2D" parent="."]
+position = Vector2(1401.3339, 452.38092)
+rotation = 1.5707964
+scale = Vector2(3.1609602, 3.2708335)
+polygon = PackedVector2Array(-235.13469, 222.00009, -167.87576, 222.16574, -166.20477, 229.91101, -234.468, 233.66675)
+
+[node name="CollisionPolygon2D9" type="CollisionPolygon2D" parent="."]
+position = Vector2(1401.3334, 475.99997)
+rotation = 1.5707964
+scale = Vector2(3.9896579, 3.270831)
+polygon = PackedVector2Array(0.91734815, 424.59894, 68.17629, 424.7646, 69.84728, 432.50983, 1.5840149, 436.2656)
+
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="."]
 position = Vector2(676.22974, 724)
 scale = Vector2(1.2196707, 3)
 polygon = PackedVector2Array(-0.6666667, -1.3333334, 206.94977, -0.43301392, 383.6667, 0.33333334, 384, 10.666667, 0, 10.333334)
+
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="."]
+position = Vector2(676.22974, 724)
+scale = Vector2(1.2196707, 3)
+polygon = PackedVector2Array(-566.9398, 0.8888798, -359.32336, 1.7891998, -182.60645, 2.5555477, -182.27313, 12.888881, -566.2731, 12.555548)
+
+[node name="CollisionPolygon2D10" type="CollisionPolygon2D" parent="."]
+position = Vector2(196.74269, 724)
+scale = Vector2(0.34662038, 3)
+polygon = PackedVector2Array(-956.116, -87.555565, -748.4995, -86.65524, -571.7826, -85.88889, -571.4493, -75.55556, -955.4493, -75.88889)
+
+[node name="CollisionPolygon2D11" type="CollisionPolygon2D" parent="."]
+position = Vector2(196.74269, 724)
+scale = Vector2(0.34662038, 3)
+polygon = PackedVector2Array(-909.95605, -154.66669, -702.33954, -153.76636, -525.6226, -153, -525.2893, -142.66667, -909.2893, -143)
+
+[node name="CollisionPolygon2D12" type="CollisionPolygon2D" parent="."]
+position = Vector2(196.74269, 724)
+scale = Vector2(0.34662038, 3)
+polygon = PackedVector2Array(2667.4443, -156.44446, 2875.0608, -155.54413, 3051.7776, -154.77777, 3052.1108, -144.44444, 2668.111, -144.77777)
+
+[node name="CollisionPolygon2D13" type="CollisionPolygon2D" parent="."]
+position = Vector2(196.74269, 724)
+scale = Vector2(0.34662038, 3)
+polygon = PackedVector2Array(2675.1377, -88.000015, 2882.7542, -87.099686, 3059.471, -86.33333, 3059.8042, -76, 2675.8044, -76.33333)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="."]
 position = Vector2(-17.725029, -37.999977)
