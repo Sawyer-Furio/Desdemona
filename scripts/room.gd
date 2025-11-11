@@ -19,18 +19,27 @@ var force_doors_open: bool = false
 var enemies_in_room: int = 0
 
 func _ready():
-	# Add this room to the "Room" group
 	add_to_group("Room")
 
-	# Connect to global enemy defeat signal
+	# Ensure PlayerDetector exists
+	var detector = get_node_or_null("PlayerDetector")
+	if detector == null:
+		push_error("❌ PlayerDetector not found in room: " + name)
+		return
+
+	# Ensure signal is connected for this room
+	if not detector.is_connected("body_entered", Callable(self, "_on_player_detector_body_entered")):
+		detector.body_entered.connect(_on_player_detector_body_entered)
+
+	# Connect global signals
 	if GlobalSignals.has_signal("OnDefeatEnemy"):
 		GlobalSignals.OnDefeatEnemy.connect(_on_defeat_enemy)
 
-	# Initialize enemies in the room
+	# Initialize enemies
 	for child in get_children():
 		if child is Enemy:
 			enemies_in_room += 1
-			child.initialize(self, $PlayerDetector)  # ✅ Pass both Room and PlayerDetector
+			child.initialize(self, detector)  # ✅ Give each enemy the same detector reference
 
 
 func initialize():
@@ -53,23 +62,20 @@ func set_neighbor(neighbor_direction: Direction, neighbor_room: Room) -> void:
 func player_enter(entry_direction: Direction, player: CharacterBody2D, first_room: bool = false) -> void:
 	print("✅ player_enter() called in", self.name)
 
-	# Position player at the correct spawn point
+	# Position player
 	match entry_direction:
-		Direction.NORTH:
-			player.global_position = entrance_north.player_spawn.global_position
-		Direction.SOUTH:
-			player.global_position = entrance_south.player_spawn.global_position
-		Direction.EAST:
-			player.global_position = entrance_east.player_spawn.global_position
-		Direction.WEST:
-			player.global_position = entrance_west.player_spawn.global_position
+		Direction.NORTH: player.global_position = entrance_north.player_spawn.global_position
+		Direction.SOUTH: player.global_position = entrance_south.player_spawn.global_position
+		Direction.EAST:  player.global_position = entrance_east.player_spawn.global_position
+		Direction.WEST:  player.global_position = entrance_west.player_spawn.global_position
 
 	if first_room:
 		player.global_position = global_position
 
-	# Emit signal to activate enemies in this room
-	if GlobalSignals.has_signal("OnPlayerEnterRoom"):
-		GlobalSignals.OnPlayerEnterRoom.emit(self)
+	# ✅ Activate all enemies directly
+	for child in get_children():
+		if child is Enemy:
+			child._on_player_enter_room(player)
 
 	# Door control
 	if enemies_in_room > 0 and not doors_always_open:
@@ -118,16 +124,14 @@ func _on_player_detector_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("Player"):
 		return
 
-	print("Player entered room:", self.name)
+	print("✅ Player entered room:", name)
 
-	# Activate enemies in this room
+	# Tell enemies to react
 	for child in get_children():
 		if child is Enemy:
-			var cb = Callable(child, "_on_player_enter_room")
-			if not $PlayerDetector.is_connected("body_entered", cb):
-				$PlayerDetector.connect("body_entered", cb)
+			child._on_player_enter_room(body)
 
-	# Optionally close doors
+	# Door logic
 	if enemies_in_room > 0 and not doors_always_open:
 		close_doors()
 	else:
