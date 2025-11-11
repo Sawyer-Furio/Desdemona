@@ -10,10 +10,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8utp8"]
 
 [node name="room_template" instance=ExtResource("1_xsnal")]
+activate_enemies_on_start = true
 
 [node name="Enemy" parent="." index="9" instance=ExtResource("2_qxqvb")]
 position = Vector2(641.3334, 286.6667)
-scale = Vector2(2, 2)
+scale = Vector2(13, 13)
 
 [node name="Enemy2" parent="." index="10" instance=ExtResource("3_krl05")]
 position = Vector2(1025.3334, 108)
@@ -22,6 +23,10 @@ scale = Vector2(5, 5)
 [node name="Enemy3" parent="." index="11" instance=ExtResource("3_krl05")]
 position = Vector2(156, 521.3334)
 scale = Vector2(5, 5)
+cur_hp = 10
+max_hp = 10
+move_speed = 60.0
+attack_damage = 2
 
 [node name="NextLevelPortal" type="Area2D" parent="." index="12"]
 position = Vector2(532, 344)
