@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=4 uid="uid://b3r7p5gqiut31"]
+[gd_scene load_steps=12 format=4 uid="uid://b3r7p5gqiut31"]
 
 [ext_resource type="Script" uid="uid://dlgx1rp1p2urk" path="res://scripts/room.gd" id="1_nqrut"]
 [ext_resource type="Texture2D" uid="uid://don3b7qn6jemt" path="res://black_white_tiles/kenney_scribbledungeons/Tilesheet/tilesheet.png" id="2_1tjkb"]
 [ext_resource type="Script" uid="uid://b3lqkaewmn7gl" path="res://scripts/room_entrance.gd" id="2_nqrut"]
 [ext_resource type="Texture2D" uid="uid://bj4878dccw4a6" path="res://my_images/weapons_des.png" id="4_1tjkb"]
+[ext_resource type="Script" uid="uid://cedhlmagt4kqg" path="res://scenes/rooms/player_detector.gd" id="5_c1qis"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c1qis"]
 texture = ExtResource("2_1tjkb")
@@ -67,6 +68,9 @@ size = Vector2(221.33333, 68)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75hf8"]
 size = Vector2(67.11109, 20.88889)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c1qis"]
+size = Vector2(1124.6667, 744)
 
 [node name="room_template" type="StaticBody2D"]
 scale = Vector2(0.75, 0.75)
@@ -304,3 +308,12 @@ region_rect = Rect2(601.12854, 2539.9844, 688.4999, 349.3125)
 position = Vector2(559.3334, -12.66667)
 scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_75hf8")
+
+[node name="PlayerDetector" type="Area2D" parent="."]
+script = ExtResource("5_c1qis")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector"]
+position = Vector2(552.3334, 309.33334)
+shape = SubResource("RectangleShape2D_c1qis")
+
+[connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]

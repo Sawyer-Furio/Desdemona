@@ -23,19 +23,22 @@ func _ready():
 	add_to_group("Room")
 
 	# Connect to global enemy defeat signal
-	GlobalSignals.OnDefeatEnemy.connect(_on_defeat_enemy)
+	if GlobalSignals.has_signal("OnDefeatEnemy"):
+		GlobalSignals.OnDefeatEnemy.connect(_on_defeat_enemy)
 
 	# Initialize enemies in the room
 	for child in get_children():
 		if child is Enemy:
 			enemies_in_room += 1
-			child.initialize(self)
+			child.initialize(self, $PlayerDetector)  # ✅ Pass both Room and PlayerDetector
+
 
 func initialize():
+	# Placeholder for custom initialization if needed
 	pass
 
 # Set neighboring rooms for entrances
-func set_neighbor(neighbor_direction: Direction, neighbor_room: Room):
+func set_neighbor(neighbor_direction: Direction, neighbor_room: Room) -> void:
 	match neighbor_direction:
 		Direction.NORTH:
 			entrance_north.set_neighbor(neighbor_room)
@@ -47,9 +50,10 @@ func set_neighbor(neighbor_direction: Direction, neighbor_room: Room):
 			entrance_west.set_neighbor(neighbor_room)
 
 # Called when the player enters this room
-func player_enter(entry_direction: Direction, player: CharacterBody2D, first_room: bool = false):
+func player_enter(entry_direction: Direction, player: CharacterBody2D, first_room: bool = false) -> void:
 	print("✅ player_enter() called in", self.name)
 
+	# Position player at the correct spawn point
 	match entry_direction:
 		Direction.NORTH:
 			player.global_position = entrance_north.player_spawn.global_position
@@ -63,8 +67,9 @@ func player_enter(entry_direction: Direction, player: CharacterBody2D, first_roo
 	if first_room:
 		player.global_position = global_position
 
-	# Emit signal to activate enemies
-	GlobalSignals.OnPlayerEnterRoom.emit(self)
+	# Emit signal to activate enemies in this room
+	if GlobalSignals.has_signal("OnPlayerEnterRoom"):
+		GlobalSignals.OnPlayerEnterRoom.emit(self)
 
 	# Door control
 	if enemies_in_room > 0 and not doors_always_open:
@@ -73,38 +78,57 @@ func player_enter(entry_direction: Direction, player: CharacterBody2D, first_roo
 		open_doors()
 
 # Called when an enemy is defeated
-func _on_defeat_enemy(enemy):
-	# Only consider enemies that belong to this room
+func _on_defeat_enemy(enemy: Enemy) -> void:
+	# Only consider enemies in this room
 	if enemy.room != self:
 		return
 
 	enemies_in_room -= 1
 	print("Enemies left in room:", enemies_in_room)
 
-	# After the first enemy is defeated, make all Door_Shut colliders passable
+	# Make all Door_Shut colliders passable after first defeat
 	if not force_doors_open:
 		force_doors_open = true
 		print("Making all Door_Shut colliders passable!")
-
 		for room in get_tree().get_nodes_in_group("Room"):
 			for entrance in [room.entrance_north, room.entrance_south, room.entrance_east, room.entrance_west]:
 				entrance.make_door_shut_passable()
 
-	# Open doors of this room if all enemies are cleared
+	# Open doors if all enemies are cleared
 	if enemies_in_room <= 0:
 		print("Room cleared, opening doors!")
 		open_doors()
 
 # Open all entrances
-func open_doors():
+func open_doors() -> void:
 	entrance_north.open_door.call_deferred()
 	entrance_south.open_door.call_deferred()
 	entrance_east.open_door.call_deferred()
 	entrance_west.open_door.call_deferred()
 
 # Close all entrances
-func close_doors():
+func close_doors() -> void:
 	entrance_north.close_door.call_deferred()
 	entrance_south.close_door.call_deferred()
 	entrance_east.close_door.call_deferred()
 	entrance_west.close_door.call_deferred()
+
+# Called when something enters the PlayerDetector area
+func _on_player_detector_body_entered(body: Node2D) -> void:
+	if not body.is_in_group("Player"):
+		return
+
+	print("Player entered room:", self.name)
+
+	# Activate enemies in this room
+	for child in get_children():
+		if child is Enemy:
+			var cb = Callable(child, "_on_player_enter_room")
+			if not $PlayerDetector.is_connected("body_entered", cb):
+				$PlayerDetector.connect("body_entered", cb)
+
+	# Optionally close doors
+	if enemies_in_room > 0 and not doors_always_open:
+		close_doors()
+	else:
+		open_doors()

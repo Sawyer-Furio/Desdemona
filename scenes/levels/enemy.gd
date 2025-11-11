@@ -7,8 +7,8 @@ class_name Enemy
 @export var max_hp: int = 4
 @export var move_speed: float = 20
 @export var attack_damage: int = 1
-@export var attack_range: float = 50  # Adjust to your scale
-@export var attack_rate: float = 0.5  # Time in seconds between attacks
+@export var attack_range: float = 50 # Adjust to your scale
+@export var attack_rate: float = 0.5 # Seconds between attacks
 
 var last_attack_time: float = 0
 
@@ -30,20 +30,32 @@ func _ready():
 	player = get_tree().get_first_node_in_group("Player")
 
 	# Connect to room enter signal
-	GlobalSignals.OnPlayerEnterRoom.connect(_on_player_enter_room)
+	#if GlobalSignals.has_signal("OnPlayerEnterRoom"):
+		#GlobalSignals.OnPlayerEnterRoom.connect(_on_player_enter_room)
 
-	# DEBUG: Force active for testing
-	# is_active = true
-
-func initialize(in_room: Room):
+func initialize(in_room: Room, room_trigger: Area2D):
 	is_active = false
 	room = in_room
 
-func _on_player_enter_room(player_room: Room):
-	print("Enemy received room signal:", player_room)
-	is_active = player_room == room
+	# Connect to the room trigger
+	var cb = Callable(self, "_on_player_enter_room")
+	if not room_trigger.is_connected("body_entered", cb):
+		room_trigger.connect("body_entered", cb)
 
-func _physics_process(delta):
+
+
+func _on_player_enter_room(body: Node2D) -> void:
+	# Only activate if this is the player entering
+	if not body.is_in_group("Player"):
+		return
+
+	is_active = true
+	player = body
+	print("Enemy activated in room:", room.name)
+
+
+
+func _physics_process(delta: float) -> void:
 	if not is_inside_tree() or not is_active or not player:
 		return
 
@@ -63,25 +75,27 @@ func _physics_process(delta):
 	move_and_slide()
 
 # --- Attack player ---
-func _try_attack():
-	if Time.get_unix_time_from_system() - last_attack_time < attack_rate:
+func _try_attack() -> void:
+	var current_time = Time.get_unix_time_from_system()
+	if current_time - last_attack_time < attack_rate:
 		return
-
-	last_attack_time = Time.get_unix_time_from_system()
+	last_attack_time = current_time
 
 	if player:
-		player.take_damage(attack_damage)
+		if "take_damage" in player:
+			player.take_damage(attack_damage)
 
 # --- Take damage ---
-func take_damage(amount: int):
+func take_damage(amount: int) -> void:
 	cur_hp -= amount
 	_damage_flash()
-
 	if cur_hp <= 0:
 		die()
 
-func die():
-	GlobalSignals.OnDefeatEnemy.emit(self)
+# --- Die ---
+func die() -> void:
+	if GlobalSignals.has_signal("OnDefeatEnemy"):
+		GlobalSignals.OnDefeatEnemy.emit(self)
 	queue_free()
 
 # --- Flash effect when damaged ---
