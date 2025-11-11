@@ -7,13 +7,13 @@
 slide_on_ceiling = false
 cur_hp = 20
 max_hp = 20
-move_speed = 5.0
-attack_damage = 1
+move_speed = 75.0
+attack_damage = 3
 attack_range = 15.0
 attack_rate = 0.3
 
 [node name="Sprite2D" parent="." index="0"]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.01, 0.01)
 texture = ExtResource("2_xu5hf")
 region_enabled = false
 region_rect = Rect2(90.22233, 127.44444, 28, 22.666672)

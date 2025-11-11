@@ -18,30 +18,35 @@ var force_doors_open: bool = false
 # Enemy tracking
 var enemies_in_room: int = 0
 
+@export var activate_enemies_on_start: bool = false  # NEW
+
 func _ready():
-	activate_all_enemies_in_scene()
 	add_to_group("Room")
 
-	# Ensure PlayerDetector exists
 	var detector = get_node_or_null("PlayerDetector")
 	if detector == null:
 		push_error("❌ PlayerDetector not found in room: " + name)
 		return
 
-	# Connect this room to handle when player enters
 	if not detector.is_connected("body_entered", Callable(self, "_on_player_detector_body_entered")):
 		detector.body_entered.connect(_on_player_detector_body_entered)
 
-	# Connect each enemy to the detector
 	for child in get_children():
 		if child is Enemy:
 			child.initialize(self, detector)
 
-	# Optional: connect global defeat signal
 	if GlobalSignals.has_signal("OnDefeatEnemy"):
 		GlobalSignals.OnDefeatEnemy.connect(_on_defeat_enemy)
+
+	# Force PlayerDetector to detect player if already overlapping
 	detector.call_deferred("set_monitoring", false)
 	detector.call_deferred("set_monitoring", true)
+
+	# ✅ New: immediately activate all enemies if this room should start active
+	if activate_enemies_on_start:
+		for child in get_children():
+			if child is Enemy:
+				child._on_player_enter_room(get_tree().get_first_node_in_group("Player"))
 
 
 func initialize():
